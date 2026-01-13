@@ -1,4 +1,4 @@
-package dev.o8o1o5.myRpg.core;
+package dev.o8o1o5.myRpg.core.player;
 
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
