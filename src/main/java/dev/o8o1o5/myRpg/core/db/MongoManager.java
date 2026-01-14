@@ -6,18 +6,26 @@ import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
 import dev.o8o1o5.myRpg.MyRpg;
 import org.bson.Document;
+import org.bukkit.configuration.file.FileConfiguration;
 
 public class MongoManager {
     private MongoClient mongoClient;
     private MongoDatabase database;
+    private final FileConfiguration config;
+
+    public MongoManager(FileConfiguration config) {
+        this.config = config;
+    }
 
     public void connect() {
-        String uri = "mongodb://localhost:27017";
+        String uri = config.getString("mongo.uri", "mongodb://localhost:27017");
+        String databaseName = config.getString("mongo.database", "MyRpg_server");
+
 
         try {
             mongoClient = MongoClients.create(uri);
 
-            database = mongoClient.getDatabase("MyRpg_server");
+            database = mongoClient.getDatabase(databaseName);
 
             MyRpg.getInstance().getLogger().info("MongoDB 연결 성공!");
         } catch (Exception e) {
